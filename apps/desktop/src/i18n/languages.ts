@@ -40,6 +40,12 @@ export const LOCALE_OPTIONS = [
     name: 'Euskara',
     englishName: 'Basque',
     configValue: 'eu'
+  },
+  {
+    id: 'ru',
+    name: 'Русский',
+    englishName: 'Russian',
+    configValue: 'ru'
   }
 ] as const satisfies readonly { configValue: string; englishName: string; id: Locale; name: string }[]
 
@@ -90,7 +96,16 @@ const LOCALE_ALIASES: Record<string, Locale> = {
   'eu-es': 'eu',
   eu_es: 'eu',
   euskara: 'eu',
-  basque: 'eu'
+  basque: 'eu',
+  ru: 'ru',
+  'ru-ru': 'ru',
+  ru_ru: 'ru',
+  'ru-by': 'ru',
+  'ru-kz': 'ru',
+  russian: 'ru',
+  'russian-russian': 'ru',
+  русский: 'ru',
+  руский: 'ru'
 }
 
 export function isLocale(value: unknown): value is Locale {
