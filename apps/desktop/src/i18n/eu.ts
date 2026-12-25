@@ -79,6 +79,8 @@ export const eu = defineLocale({
       backendStopped: 'Backend-a gelditu da',
       desktopBootFailed: 'Mahaigaineko abioak huts egin du',
       gatewayConnectionLost: 'Gateway-rako konexioa galdu da',
+      gatewayConnectionLostDetail:
+        'Atzealdean berriro saiatzen jarraitzen du. Irakurtzen eta idazten jarrai dezakezu — ireki Gateway ezarpenak honek irauten badu.',
       gatewaySignInRequired: 'Gateway-en saioa hasi behar da',
       ipcBridgeUnavailable: 'Mahaigaineko IPC zubia ez dago erabilgarri.'
     },
@@ -100,6 +102,13 @@ export const eu = defineLocale({
         `Gordetako urruneko nabigatzaile-saioa amaitzen du eta ${signInLabel} irekitzen du. Erabili gateway lokala horren ordez paketatutako backend-era aldatzeko.`,
       signOutAndSignIn: 'Amaitu saioa eta hasi berria',
       remoteFailureHint: 'Egiaztatu gateway URLa eta saioa hastea Gateway ezarpenetan, edo aldatu gateway lokalera.',
+      cloudDownTitle: 'Nous Cloud agentea erorita dago',
+      cloudDownDescription:
+        'Gateway honek konektatzen duen Nous-ek kudeatutako cloud agentea zerbitzari-errore bat itzultzen ari da. Ezin da hemendik berrabiarazi — egiaztatu bere egoera, aldatu gateway lokalera, edo eskatu laguntza.',
+      cloudDownHint:
+        'Beheko botoiek Nous Portal irekitzen dute (instantziaren egoera eta kontrolak) eta gure Discord-a laguntza eskatzeko.',
+      cloudDownCheckPortal: 'Egiaztatu Portal-aren egoera',
+      cloudDownDiscord: 'Eskatu laguntza Discord-en',
       hideRecentLogs: 'Ezkutatu azken erregistroak',
       showRecentLogs: 'Erakutsi azken erregistroak',
       signedInTitle: 'Saioa hasita',
@@ -150,7 +159,8 @@ export const eu = defineLocale({
       microphonePermission: 'Mikrofono baimena ukatu da.',
       openaiRejectedApiKey: 'OpenAI-k API gakoa baztertu du.',
       openaiRejectedApiKeyWithStatus: status => `OpenAI-k API gakoa baztertu du (${status} invalid_api_key).`,
-      openaiTtsNeedsKey: 'OpenAI TTS-ek VOICE_TOOLS_OPENAI_KEY edo OPENAI_API_KEY behar du.'
+      openaiTtsNeedsKey: 'OpenAI TTS-ek VOICE_TOOLS_OPENAI_KEY edo OPENAI_API_KEY behar du.',
+      codeSkewRestartRequired: 'Backend honek kode zaharra exekutatzen du eguneratze baten ondoren. Berrabiarazi kode berria kargatzeko.'
     },
     voice: {
       configureSpeechToText: 'Konfiguratu ahotsetik-testura ahots modua erabiltzeko.',
@@ -201,6 +211,30 @@ export const eu = defineLocale({
     dismiss: 'Baztertu'
   },
 
+  sendDiagnostics: {
+    title: 'Bidali diagnostikoak Nous-i',
+    privacyNotice:
+      'Honek arazketa-pakete bat igotzen du Nous-en barneko biltegira (ez publikoko paste batera). Sistema-informazioa barne hartzen du (OS, bertsioak, hornitzailea, zein API gako dauden konfiguratuta — inoiz ez gakoak berak) eta agente, gateway eta mahaigaineko erregistro osoak (512 KB arte bakoitza), ziurrenik elkarrizketa-edukia, tresnen irteerak eta fitxategi-bideak dituztenak. Sekretuak igotzeko aurretik ezabatzen dira. Paketea Nous-eko langileek eta baimendutako Discord moderatzaileek soilik ikus dezakete, eta 14 egunen buruan ezabatzen da automatikoki.',
+    upload: 'Igo',
+    uploading: 'Igotzen…',
+    cancel: 'Utzi',
+    close: 'Itxi',
+    copyLink: 'Kopiatu esteka',
+    uploadIdFallback: id => `Ez da ikusteko estekarik itzuli — aipatu igoera-ID ${id} laguntza eskatzean`,
+    doneTitle: 'Diagnostikoak bidalita',
+    doneDescription:
+      'Zure paketea pribatuan igo da. Partekatu beheko esteka zure laguntza-mezuan taldeak zure erregistroak ikus ditzan.',
+    failedTitle: 'Igoerak huts egin du',
+    failedHint:
+      '`hermes debug share --nous` ere exekuta dezakezu terminal batetik, edo `hermes debug share --local` txostena igo gabe inprimatzeko.',
+    handoffLead: 'Jarraitu elkarrizketa hemen:',
+    links: {
+      github: 'GitHub Issues',
+      portal: 'Nous Portal laguntza',
+      discord: 'Discord'
+    }
+  },
+
   titlebar: {
     hideSidebar: 'Ezkutatu alboko barra',
     showSidebar: 'Erakutsi alboko barra',
@@ -217,7 +251,8 @@ export const eu = defineLocale({
     enterHud: 'HUD modua',
     exitHud: 'Irten HUD modutik',
     layoutEditor: 'Diseinu editorea',
-    layoutEditorTitle: (modifier: string) => `Diseinu editorea — ${modifier}-klikak diseinua berrezartzen du`
+    layoutEditorTitle: (modifier: string) => `Diseinu editorea — ${modifier}-klikak diseinua berrezartzen du`,
+    resetHudLayout: 'Berrezarri HUD-aren tamaina eta kokapena'
   },
 
   keybinds: {
@@ -278,12 +313,13 @@ export const eu = defineLocale({
       'view.showBrowser': 'Ireki nabigatzailea',
       'view.toggleHud': 'Txandakatu HUD modua',
       'hud.snapToPointer': 'Eraman HUD kurtsoreraino (globala, HUD irekita dagoen bitartean)',
+      'view.toggleTabStrip': 'Txandakatu fitxak',
       'view.showTerminal': 'Txandakatu terminala',
       'view.newTerminal': 'Terminal berria',
       'view.nextTerminal': 'Hurrengo terminala',
       'view.prevTerminal': 'Aurreko terminala',
       'view.closeTerminal': 'Itxi terminala',
-      'view.terminalSelection': 'Bidali terminaleko hautapena konpositorera',
+      'view.selectionToComposer': 'Bidali hautapena konpositorera',
       'view.terminalCopy': 'Kopiatu terminaleko hautapena',
       'view.terminalPaste': 'Itsatsi terminalean',
       'view.closeTab': 'Itxi fitxa',
@@ -367,7 +403,8 @@ export const eu = defineLocale({
       about: 'Honi buruz',
       billing: 'Fakturazioa',
       notifications: 'Jakinarazpenak',
-      plugins: 'Plugin-ak'
+      plugins: 'Plugin-ak',
+      providerLocalModels: 'Tokiko modeloak'
     },
     plugins: {
       title: 'Mahaigaineko plugin-ak',
@@ -516,6 +553,11 @@ export const eu = defineLocale({
       sessionDensityCompact: 'Konpaktua',
       sessionDensityComfortable: 'Erosoa',
       sessionDensityDetailed: 'Zehatz',
+      tabStripTitle: 'Fitxa-barra',
+      tabStripDesc: 'Erakutsi fitxak zona baten gainean. Autoak ezkutatzen ditu zonak panel bakarra duenean.',
+      tabStripAuto: 'Autoa',
+      tabStripAlways: 'Beti',
+      tabStripNever: 'Inoiz ez',
       terminalFontTitle: 'Terminalaren letra-tipoa',
       terminalFontDesc:
         'Aukeratu instalatutako letra-tipo bat Desktop terminaletarako. Nerd Fonts-ek Powerlevel10k eta shell ikonoak errendatzen dituzte; utzi hutsik JetBrains Mono paketatua erabiltzeko.',
@@ -549,9 +591,18 @@ export const eu = defineLocale({
       reactionsTitle: 'Mezu-erreakzioak',
       reactionsDesc:
         'iMessage estiloko emoji tapback-ak — erreakzionatu mezuei, eta Hermes-ek zureei erantzun diezaieke.',
+      tipsTitle: 'Aplikazioko aholkuak',
+      tipsDesc:
+        'Aplikazioaren zati batera seinalatzen duen burbuila txiki bat, noizean behin erakusten dena geldirik zaudenean eta Hermes-ek lagungarria denean. Bat ixteak betirako kentzen du.',
+      tipsReset: (count: number) => `Berreskuratu ${count} itxitako aholku`,
+      toursTitle: 'Gidatutako bisitak',
+      toursDesc: 'Utzi Hermes-i aplikazioan zehar gidatzen, pantaila ilunduz eta urrats bakoitza argiztatuz.',
       composerPopoutTitle: 'Konpositore flotatzailea',
       composerPopoutDesc:
         'Baimendu konpositorea bere atxikitze-lekutik askatzen eta flotatzen. Itzali behean itsatsita mantentzeko.',
+      vibeHeartsTitle: 'Vibe bihotzak',
+      vibeHeartsDesc:
+        'Eskerrak, maite zaitut, bot ona esatean edo bihotz bat bidaltzean flotatzen duten bihotzak. Goiko mezu-erreakzioetatik bereizia.',
       embedsTitle: 'Txertaketa integratuak',
       embedsDesc:
         'Aurrebista aberatsak hirugarrenen gunetik kargatzen dira (YouTube, X, …). Galdetuak leku-marka bat erakusten du bakoitza baimendu arte; Beti-k automatikoki kargatzen ditu; Itzalita-k lotura soilak mantentzen ditu.',
@@ -624,6 +675,10 @@ export const eu = defineLocale({
       bundleOutOfSyncDesc:
         'Hermes runtime-a eguneratu da, baina mahaigaineko aplikazioa bera oraindik eraikuntza zaharragoa da — interfaze-ezaugarri berriak (Bot Mode adibidez) eguneratu arte faltan egongo dira. Exekutatu beheko eguneraketa aplikazioa berreraikitzeko. Abisua ez bada garbitzen, berriro instalatu azken mahaigaineko instalatzailetik.',
       bundleOutOfSyncAction: 'Lortu instalatzailea',
+      bundleSwapPending: 'Berrabiarazi eguneraketa amaitzeko',
+      bundleSwapPendingDesc:
+        'Eguneratutako aplikazioa jada instalatuta dago — Hermes-ek soilik berrabiarazi behar du kargatzeko. Txatak eta ezarpenak ez dira ukitzen.',
+      bundleSwapPendingAction: 'Berrabiarazi Hermes',
       updates: 'Eguneraketak',
       checkNow: 'Egiaztatu orain',
       checking: 'Egiaztatzen…',
@@ -772,6 +827,24 @@ export const eu = defineLocale({
       cancel: 'Utzi',
       empty: 'Oraindik ez dago erregistratutako konexiorik.'
     },
+    managedUpdates: {
+      title: 'Kudeatutako eguneratzeak',
+      intro:
+        'Eguneratu Desktop-ek kudeatutako SSH instalazioak transakzioz: saioak husten dira, urruneko checkout-a eguneratzen da, eta profil bakoitza eragutza-ohar korrelazionatu batekin leheneratzen da.',
+      sshConnection: 'Desktop-ek kudeatutako SSH instalazioa',
+      update: 'Eguneratu',
+      updating: 'Eguneratzen…',
+      progress: 'Saioak husten, urruneko instalazioa eguneratzen eta profilak leheneratzen…',
+      updated: 'Eguneratuta',
+      partial: 'Eguneratuta — leheneratzeak huts egin du',
+      refused: 'Ukatu da',
+      failed: 'Eguneratzeak huts egin du',
+      alreadyRunning: 'Eguneratzea dagoeneko martxan da',
+      receipt: (id: string, outcome: string) => `Eragutza ${id} · ${outcome}`,
+      receiptVersions: (pre: string, post: string) => `${pre} → ${post}`,
+      scopesRestored: (profiles: string) => `Leheneratutako profilak: ${profiles}`,
+      scopeNotRestored: (profile: string, error: string) => `„${profile}“ profila ez da leheneratu: ${error}`
+    },
     gateway: {
       loading: 'Gateway ezarpenak kargatzen...',
       unavailableTitle: 'Gateway ezarpenak ez daude erabilgarri',
@@ -852,6 +925,10 @@ export const eu = defineLocale({
       plainTextStoredTitle: 'Tokena testu soilean gordeta',
       plainTextStoredDesc:
         'Biltegiratze segurua ez dago erabilgarri, beraz gordetako tokena zifratu gabe gordetzen da makina honetako aplikazioaren konexio-ezarpenen fitxategian. Instalatu edo gaitu GNOME Keyring edo KWallet zifratzeko.',
+      keychainEncryptionTitle: 'Zifratu gordetako sekretuak sistema eragilearen giltza-biltegian',
+      keychainEncryptionDesc:
+        'Lehenespenez itzalita. Piztuta dagoenean, gateway tokenak eta saio-hasierako kredentzialak zure sistemaren giltza-biltegiarekin zifratzen dira (Keychain Access, GNOME Keyring edo Windows DPAPI) — baliteke sistemak baimena edo pasahitza eskatzea. Itzalita daudenean, zure erabiltzaile-kontuak soilik irakur ditzakeen testu-arrunteko fitxategi gisa gordetzen dira.',
+      keychainEncryptionFailed: 'Ezin izan da sekretuen zifratzea aldatu',
       testRemote: 'Probatu urrunekoa',
       saveForRestart: 'Gorde hurrengo berrabiarazterako',
       saveAndReconnect: 'Gorde eta berriro konektatu',
@@ -1033,6 +1110,11 @@ export const eu = defineLocale({
       reasoning: 'Arrazoitzea',
       reasoningOff: 'Itzalita',
       defaultsFailed: 'Modelo lehenetsiak gordetzeak huts egin du',
+      loadFailed: 'Ezin izan dira modeloak kargatu',
+      restartRequired: 'Backend honek kode zaharra exekutatzen du eguneratze baten ondoren. Berrabiarazi kode berria kargatzeko.',
+      restartBackend: 'Berrabiarazi backend-a',
+      restartingBackend: 'Backend-a berrabiarazten...',
+      restartFailed: 'Ezin izan da backend-a berrabiarazi',
       auxiliaryTitle: 'Modelo osagarriak',
       resetAllToMain: 'Berrezarri guztiak nagusira',
       auxiliaryDesc:
@@ -1046,14 +1128,131 @@ export const eu = defineLocale({
       notInCatalog: 'ez dago hornitzaile honen modelo zerrendan — deiak ordezko batera eror daitezke.',
       tasks: {
         vision: { label: 'Ikusmena', hint: 'Irudien analisia' },
-        web_extract: { label: 'Web erauzketa', hint: 'Orrien laburpena' },
         compression: { label: 'Konpresioa', hint: 'Testuinguruaren trinkotzea' },
         skills_hub: { label: 'Skills hub', hint: 'Trebetasunen bilaketa' },
         approval: { label: 'Onarpena', hint: 'Onarpen adimenduna' },
         mcp: { label: 'MCP', hint: 'MCP tresnen bideratzea' },
         title_generation: { label: 'Izenburuen sorrera', hint: 'Saioen izenburuak' },
+        review: { label: 'Review', hint: '/review berrikusle-azpiagentea' },
         curator: { label: 'Curator', hint: 'Skill-erabileraren berrikuspena' }
       }
+    },
+    localModels: {
+      title: 'Tokiko modeloak',
+      runtimeTitle: 'Tokiko runtime-a',
+      runtimeReady: (backend: string) => `Prest · ${backend}`,
+      serverRunning: 'Martxan',
+      runtimeInstalled: 'llama.cpp runtime-a instalatuta',
+      runtimeInstalledDetail: (tag: string, backend: string) =>
+        `Build ${tag}, ${backend} backend-a. Hermes-ek zerbitzaria zuregatik abiarazi eta kudeatzen du.`,
+      installTitle: 'Instalatu tokiko runtime-a',
+      installDetail:
+        'llama.cpp inferentzia-motorra deskargatzen du (ehun bat MB). Deskargatzen dituzun modeloak makina honetan erabat exekutatzen dira — konturik gabe, ezer ez da zure ordenagailutik irteten.',
+      installAction: 'Instalatu runtime-a',
+      installing: 'Runtime-a instalatzen…',
+      installFailed: 'Runtime-aren instalazioak huts egin du',
+      hardwareTitle: 'Makina hau',
+      hardwareLoading: 'Zure hardwarea egiaztatzen…',
+      vram: (label: string) => `${label} GPU memoria`,
+      ram: (label: string) => `${label} RAM`,
+      unifiedMemory: 'Memoria bateratua',
+      modelsTitle: 'Modeloak',
+      recommended: 'Gomendatua',
+      recommendedReason: {
+        'best-quality-resident':
+          'Kalitate handieneko modeloa, zure GPUan erabat eta abiadura osoz exekutatzen dena. Hautapenak kalitatea eta hardware honetan aurreikusitako abiadura neurtzen ditu.',
+        'speed-gated-quality':
+          'Kalitate handiagoko modelo bat sartzen da makina honetan, baina motegi erantzungo luke bere memoria-banda-zabalean — hau da azkar mantentzen den modelorik onena.',
+        'fastest-resident':
+          'Modelo batek ere ez du abiadura osorik lortzen hardware honetan; hau da hurbilen geratzen dena, GPU memorian erabat exekutatzen den bitartean.',
+        'least-painful-spilled':
+          'Modelo bat ere ez da osorik sartzen GPU memorian hemen — hau da sistemaren RAMetik ondoen exekutatzen dena.'
+      } as Record<string, string>,
+      downloaded: 'Deskargatuta',
+      downloadAction: (size: string) => `Deskargatu · ${size}`,
+      downloadProgress: (done: string, total: string) => `${done} / ${total} deskargatzen`,
+      downloadDoneToast: (model: string) => `${model} prest dago.`,
+      installDoneToast: 'Tokiko runtime-a instalatuta eta prest.',
+      quickstartTitle: 'Exekutatu modelo bat makina honetan',
+      quickstartDetail: (model: string, size: string) =>
+        `Klik bakarrak dena konfiguratzen du: tokiko motorra, ${model} (${size} deskarga) eta zure lehenetsia txat berrietarako. Ezer ez da ordenagailu honetatik irteten.`,
+      quickstartDetailReady: (model: string) =>
+        `Klik bakarrak ${model} zure lehenetsi bihurtzen du txat berrietarako. Dena makina honetan exekutatzen da.`,
+      quickstartAction: 'Konfiguratu niretzat',
+      quickstartConfigure: 'Konfiguratu…',
+      quickstartDoneToast: (model: string) => `${model} konfiguratuta dago — txat berriak makina honetan exekutatzen dira.`,
+      quickstartFailed: 'Tokiko modeloaren konfigurazioak huts egin du',
+      quickstartStageEngine: 'Motorra',
+      quickstartStageModel: 'Modeloa',
+      quickstartStageFinish: 'Amaitu',
+      useAction: 'Erabili',
+      activePill: 'Lehenetsia',
+      updateTitle: 'Motorraren eguneratzea eskuragarri',
+      updateDetail: (next: string, current: string) =>
+        `llama.cpp build berriago bat (${next}) prest dago instalatzeko — ${current} daukazu. Modeloek lanean jarraitzen dute deskarga bitartean.`,
+      updateAction: 'Eguneratu motorra',
+      updating: 'Motorra eguneratzen…',
+      upToDateTitle: 'Motorra eguneratuta',
+      upToDateDetail: (tag: string, backend: string) => `llama.cpp ${tag} exekutatzen (${backend}) — Hermes-ek bidaltzen duen build berriena.`,
+      updateToast: (next: string) =>
+        `Tokiko motorraren build berriago bat (${next}) eskuragarri dago. Eguneratu Ezarpenak → Tokiko modeloak ataletik.`,
+      activeDetail: 'Txat berriek modelo hau erabiltzen dute — lehen mezua bidaltzean kargatzen da',
+      activeNotLoaded: 'Zure lehen mezuan kargatzen da',
+      loadedPill: 'Memorian',
+      placementResident: 'dena GPUan',
+      placementSpilled: 'parte bat RAMen',
+      placementResidentTip: 'GPU memorian erabat exekutatzen da testuinguru-leiho honetan — abiadura osoz.',
+      placementSpilledTip:
+        'Modelo honen zati bat sistemaren RAMetik exekutatzen da — funtzionatzen du, baina motelago. Build trinkoago batek edo testuinguru txikiago batek osorik sartzeko aukera emango luke.',
+      loadingPill: 'Kargatzen…',
+      ejectTip: 'Askatu GPU memoria (hurrengo mezuan berriro kargatzen da)',
+      ejected: 'Modeloa deskargatuta — GPU memoria askatuta.',
+      ejectFailed: 'Ezin izan da modeloa deskargatu',
+      stopServer: 'Itzali',
+      startServer: 'Piztu',
+      runtimeRunningDetail:
+        'Tokiko zerbitzaria martxan dago. Itzaltzeak GPU memoria guztia askatzen du eta txat berriek tokiko modeloak erabiltzeari uzten diote berriro piztu arte.',
+      serverStopped: 'Tokiko zerbitzaria geldituta — GPU memoria askatuta.',
+      serverStarted: 'Tokiko zerbitzaria martxan.',
+      serverStopFailed: 'Ezin izan da tokiko zerbitzaria gelditu',
+      serverStartFailed: 'Ezin izan da tokiko zerbitzaria abiarazi',
+      activating: 'Abiarazten…',
+      activateFailed: (model: string) => `Ezin izan da ${model}-ra aldatu`,
+      activateDoneToast: (model: string) => `Txat berriek ${model} erabiltzen dute.`,
+      downloadFailed: (model: string) => `${model}-ren deskargak huts egin du`,
+      pillFitsGpu: 'Zure GPUan sartzen da',
+      pillUsesRam: 'Sistemaren RAMa erabiltzen du',
+      pillTooBig: 'Handiegia makina honetarako',
+      browseTitle: 'Bilatu modelo gehiago',
+      browseHint:
+        'Bilatu Hugging Face osoan. Hemen deskargatzen dituzun modeloak zure makinara automatikoki egokitzen dira, baina ez ditugu guk probatu.',
+      browsePlaceholder: 'Bilatu modeloak izenaren edo egilearen arabera…',
+      browseSearching: 'Hugging Face-n bilatzen',
+      browseListing: 'Modelo-fitxategiak irakurtzen',
+      browseShowFiles: 'Erakutsi fitxategiak',
+      browseRefresh: 'Freskatu',
+      browseDownloads: 'deskargak',
+      browseLikes: 'gustukoak',
+      browseGated: 'Hugging Face saio-hasiera eskatzen du',
+      browseNoGguf: 'Ez da bateragarria den modelo-fitxategirik aurkitu.',
+      browseFitUnknown: 'Ezezaguna ea sartuko den',
+      browseAlreadyDownloaded: 'Dagoeneko deskargatuta.',
+      addedByYou: 'Zuk gehitutakoa',
+      browseDownloadStarted: '{name} deskargatzen',
+      browseDownloadAria: 'Deskargatu {name}',
+      sideloadButton: 'Gehitu modelo-fitxategia',
+      sideloadTitle: 'Aukeratu GGUF modelo-fitxategi bat',
+      sideloadDone: '{name} gehituta.',
+      sideloadAlreadyPresent: 'Dagoeneko zure liburutegian.',
+      pillFullContext: (max: string) => `${max} testuinguru osoa`,
+      pillFullContextTip: 'Hasieratik modeloaren testuinguru-leiho osoan exekutatzen da',
+      pillUpTo: (max: string) => `${max} testuingururaino`,
+      pillGrowsTip: 'Automatikoki hazten da zure elkarrizketak leku gehiago behar duenean',
+      pillVision: 'Irudiak ikusten ditu',
+      deleteAction: 'Ezabatu modeloa',
+      deleteConfirm: (model: string) => `${model} ezabatu diskotik?`,
+      deleted: (model: string) => `${model} ezabatuta.`,
+      deleteFailed: 'Ezabatzeak huts egin du'
     },
     providers: {
       connectAccount: 'Konektatu kontu bat',
@@ -1197,6 +1396,26 @@ export const eu = defineLocale({
           `Terminal-komandoak ${backend} bidez exekutatzen dira orain. Saio berriei aplikatzen zaie.`,
         failedSelect: backend => `${backend} hautatzeak huts egin du`,
         needsSetupHint: 'Backend hau orain hauta dezakezu — komandoek huts egingo dute konfigurazioa osatu arte.'
+      },
+      browserRealProfile: {
+        label: 'Erabili nire benetako nabigatzaile-profila',
+        description:
+          'Zure nabigatzaile lehenetsiaren saio-hasierak eta cookie-ak agenteak erabiltzen duen kudeatutako snapshot batera kopiatzen ditu. Zure profil bizia ez da inoiz zuzenean irekitzen. Saio berriei aplikatzen zaie.',
+        enabledTitle: 'Benetako profilarekiko nabigazioa piztuta',
+        enabledMessage: 'Saio berriek zure nabigatzaile-profila lehenetsiaren snapshot batekin nabigatuko dute.',
+        disabledTitle: 'Benetako profilarekiko nabigazioa itzalita',
+        disabledMessage: 'Profilaren snapshot-a ezabatuko da; saio berriek nabigatzaile garbi bat erabiltzen dute.',
+        failedSave: 'Ezin izan da benetako profilaren ezarpena gorde',
+        prompt: {
+          title: 'Saioa hasita mantendu zure guneetan',
+          body: 'Utzi Hermes-i zure nabigatzaile-profila lehenetsiaren snapshot batekin nabigatzen, guneak saioa hasita ireki daitezen.',
+          bulletSnapshot: 'Cookie-ak eta saio-hasierak kudeatutako snapshot batera kopiatzen dira.',
+          bulletLiveProfile: 'Zure nabigatzaile-profil bizia ez da inoiz zuzenean irekitzen.',
+          bulletLocal: 'Ezer ez da ordenagailu honetatik irteten.',
+          dontShowAgain: 'Ez erakutsi berriro',
+          notNow: 'Orain ez',
+          enable: 'Erabili nire profila'
+        }
       }
     }
   },
@@ -1257,6 +1476,8 @@ export const eu = defineLocale({
     archive: 'Artxibatu',
     skillArchivedTitle: 'Trebetasuna artxibatuta',
     skillArchivedMessage: 'Berreskuragarria hermes curator restore bidez.',
+    officialCatalog: 'Instalatzeko eskuragarri',
+    officialPill: 'Ofiziala',
     hub: {
       searchPlaceholder: 'Bilatu skill hub-ean',
       search: 'Bilatu',
@@ -1806,6 +2027,47 @@ export const eu = defineLocale({
     switchConnectionFailed: name => `Ezin izan da ${name}-(e)kin konektatu`,
     manageProfiles: 'Kudeatu profilak…',
     connectGateway: 'Kudeatu gateway-ak…',
+    fleet: {
+      allOnGateway: 'Profil guztiak gateway honetan',
+      gateway: gateway => `${gateway}-ko profilak`,
+      gatewayUnreachable: gateway => `${gateway} · iristezina`,
+      onGateway: (name, gateway) => `${name} · ${gateway}`,
+      switchTo: (name, gateway) => `Aldatu ${name}-ra ${gateway}-n`,
+      deleteOn: gateway => ` ${gateway}-n`
+    },
+    remoteOverride: {
+      menuItem: 'Konektatu urruneko ostalari batera…',
+      badge: (host: string) => `${host}-n exekutatzen da`,
+      title: (profile: string) => `Konektatu ${profile} urruneko ostalari batera`,
+      description:
+        'Profil honetako saioak seinalatzen diozun urruneko Hermes-en exekutatuko dira, ordenagailu honen ordez.',
+      urlLabel: 'Urruneko helbidea',
+      urlPlaceholder: 'https://hermes.example.com',
+      urlInvalid: 'Sartu http:// edo https:// hasierako helbide oso bat',
+      tokenLabel: 'Sarbide-tokena',
+      tokenPlaceholder: 'Itsatsi urruneko saioaren tokena',
+      tokenSavedHint: 'Token bat jada gordeta dago. Utzi hutsik mantentzeko.',
+      plainTextOptIn:
+        'Ordenagailu honek ez du gakoen biltegiratze segururik, beraz tokena zifratu gabe gordeko litzateke diskoan. Gorde hala ere.',
+      collisionWarning: (label: string) =>
+        `"${label}" izeneko gateway bat jada badago Ezarpenetan. Profil-konexio hau bereizia da eta ez du hura aldatuko.`,
+      confirmTitle: 'Konektatu profil hau urruneko ostalari batera?',
+      confirmNote: (profile: string, host: string) =>
+        `${profile}-ko txat berriak ${host}-n exekutatuko dira. Ordenagailu hark komandoak exekutatu eta fitxategiak irakurriko ditu han, ez honetan. Konektatu soilik konfiantzazko ostalari batera.`,
+      confirmBack: 'Atzera',
+      connect: 'Konektatu',
+      connecting: 'Konektatzen…',
+      disconnect: 'Kendu urruneko konexioa',
+      savedTitle: 'Profila konektatuta',
+      savedMessage: (profile: string, host: string) => `${profile} orain ${host}-n exekutatzen da`,
+      removedTitle: 'Urruneko konexioa kenduta',
+      removedMessage: (profile: string) => `${profile} orain ordenagailu honetan exekutatzen da`,
+      removeFailed: 'Ezin izan da urruneko konexioa kendu',
+      authFailedTitle: 'Urruneko ostalariak gordetako tokena baztertu du',
+      authFailedMessage: (profile: string, host: string) =>
+        `${host}-ek ${profile}-rako gordetako tokena ukatu du. Baliteke urruneko aldean aldatu izana.`,
+      updateToken: 'Sartu token berria…'
+    },
     actions: 'Ekintzak',
     color: 'Kolorea…',
     colorFor: 'Kolorea',
@@ -1821,6 +2083,7 @@ export const eu = defineLocale({
     defaultBadge: 'Lehenetsia',
     rename: 'Berrizendatu',
     renameMenu: 'Berrizendatu…',
+    exportMenu: 'Esportatu…',
     editSoul: 'Editatu SOUL.md…',
     copySetup: 'Kopiatu konfigurazioa',
     copying: 'Kopiatzen...',
@@ -1885,7 +2148,11 @@ export const eu = defineLocale({
       message: count => `${count} programatutako lan saltatuko da/dira modeloen ezarpenak berrikusi arte.`,
       detailMore: (names, remaining) => `${names} eta ${remaining} gehiago`,
       review: 'Berrikusi programatutako lanak',
-      saveFailed: 'Hermes-ek ez du modelo-aldaketa hori gorde.'
+      saveFailed: 'Hermes-ek ez du modelo-aldaketa hori gorde.',
+      confirmTitle: 'Modeloak hautatzeko abisua',
+      confirmDetail: 'Baieztatu soilik truke-aldaketa hau onartzen baduzu.',
+      confirmAction: 'Baieztatu',
+      declined: 'Modelo-aldaketa bertan behera utzi da — datu-entrenamenduko mailari buruzko abisua ukatzeagatik.'
     },
     search: 'Bilatu cron lanak...',
     loading: 'Cron lanak kargatzen...',
@@ -2658,6 +2925,8 @@ export const eu = defineLocale({
     connected: 'Konektatuta',
     featuredPitch: 'Harpidetza bakar bat, 300+ fronte-modelo — Hermes exekutatzeko modu gomendatua',
     fireworksPitch: 'Modelo-API zuzena — Fireworks-ek ostatatutako fronte-modeloak',
+    localModelsTitle: 'Exekutatu modeloak lokalean',
+    localModelsPitch: 'Ez da konturik behar — deskargatu modelo bat eta exekutatu makina honetan',
     openRouterPitch: 'Gako bat, ehunka modelo — aukera sendoa',
     apiKeyOptions: {
       fireworks: {
@@ -2695,6 +2964,8 @@ export const eu = defineLocale({
     connectedProvider: provider => `${provider} konektatuta`,
     connectedPicking: provider => `${provider} konektatuta. Lehenetsitako modeloa aukeratzen...`,
     signInFailed: 'Saio-hasierak huts egin du. Saiatu berriro.',
+    signInExpired:
+      'Baimena itxarotean saio-hasiera iraungi da. Honek normalean esan nahi du saio-hasiera orria irekitako fitxan gelditu dela (zerbitzari-aldeko arazoa) — amaitu saioa han, eta saiatu berriro. Behin eta berriz huts egiten badu, erabili API gako bat edo CLI ordezkoa.',
     pickDifferentProvider: 'Aukeratu beste hornitzaile bat',
     signInWith: provider => `Hasi saioa ${provider}-rekin`,
     openedBrowser: provider => `${provider} ireki dugu zure nabigatzailean.`,
@@ -2730,6 +3001,9 @@ export const eu = defineLocale({
     noModels: 'Ez da modelorik aurkitu.',
     addProvider: 'Gehitu hornitzailea',
     loadFailed: 'Ezin izan dira modeloak kargatu',
+    loadingIntoMemory: 'Memorian kargatzen',
+    downloading: 'Deskargatzen',
+    localDownloadsHeading: 'Lokala',
     noAuthenticatedProviders: 'Ez dago autentifikatutako hornitzailerik.',
     pro: 'Pro',
     proNeedsSubscription: 'Pro modeloek Nous harpidetza ordaindua behar dute.',
@@ -2824,6 +3098,7 @@ export const eu = defineLocale({
       gateway: 'Gateway',
       gatewayReady: 'prest',
       gatewayNeedsSetup: 'konfiguratu behar da',
+      gatewayUnavailable: 'inferentzia ez dago erabilgarri',
       gatewayChecking: 'egiaztatzen',
       gatewayConnecting: 'konektatzen',
       gatewayOffline: 'lineaz kanpo',
@@ -2855,6 +3130,15 @@ export const eu = defineLocale({
       openStarmap: 'Ireki memoria-grafoa',
       turnRunning: 'Martxan',
       contextUsage: 'Testuinguru-erabilera',
+      systemResources: {
+        title: 'Sistemaren baliabideak',
+        loading: 'Baliabideak…',
+        gpuUtilization: 'GPU erabilera',
+        gpuMemory: 'GPU memoria',
+        ram: 'RAM',
+        unifiedNote: 'Memoria bateratua — GPUak eta sistemak partekatzen dute multzo hau.',
+        toggle: 'Sistemaren baliabideak'
+      },
       contextUsagePanel: {
         categories: {
           conversation: 'Elkarrizketa',
@@ -2931,6 +3215,9 @@ export const eu = defineLocale({
     hide: 'Ezkutatu',
     openPreview: 'Ireki aurrebista',
     openInBrowser: 'Ireki nabigatzailean',
+    openInExternal: 'Ireki kanpoko aplikazioan',
+    popIn: 'Bildu',
+    popOut: 'Askatu',
     linkHint: '⌘/Ctrl-klik aurrebista-panelarentzat',
     sourceLineTitle: 'Klik hautatzeko · shift-klik zabaltzeko · arrastratu konpositorean',
     source: 'ITURRIA',
@@ -3017,13 +3304,23 @@ export const eu = defineLocale({
       loadFailedConsole: (code, message) => `Kargatzeak huts egin du${code ? ` (${code})` : ''}: ${message}`,
       unreachableDescription: 'Ezin izan da aurrebista-orrira iritsi.',
       openTarget: url => `Ireki ${url}`,
+      annotate: 'Markatu',
+      annotateOn: 'Gelditu markatzen',
+      annotateNeedPage: 'Ireki orri bat lehenengo aplikazioko nabigatzailean.',
+      annotateFailed: 'Ezin izan da ohar-modua abiarazi',
+      commenting: 'Iruzkintzen',
+      addComments: count => (count === 1 ? 'Gehitu iruzkin bat' : `Gehitu ${count} iruzkin`),
+      commentPlaceholder: 'Gehitu iruzkin bat...',
+      commentTitle: n => `${n}. iruzkina`,
+      saveComment: 'Gorde',
+      cancelComment: 'Utzi',
       fallbackTitle: 'Aurrebista'
     }
   },
 
   zones: {
-    showHeader: 'Erakutsi goiburua',
-    hideHeader: 'Ezkutatu goiburua',
+    showTabStrip: 'Erakutsi fitxak',
+    hideTabStrip: 'Ezkutatu fitxak',
     showStripTab: title => `Erakutsi ${title}`,
     hideStripTab: title => `Ezkutatu ${title}`,
     lastTabKeptTitle: 'Azken fitxa geratzen da',
@@ -3041,6 +3338,7 @@ export const eu = defineLocale({
     closeToRight: 'Itxi eskuinekoak',
     closeAll: 'Itxi guztiak',
     newSessionTab: 'Saio-fitxa berria',
+    newTab: 'Fitxa berria',
     pluginDisabled: pluginId => `"${pluginId}" plugina desgaituta`,
     pluginDisabledBody: 'Gaitu berriro Ezarpenak → Pluginak atalean panela itzultzeko.',
     missingPane: paneId => `panela falta da: ${paneId}`,
@@ -3072,11 +3370,37 @@ export const eu = defineLocale({
     tabCount: count => `${count} fitxa`
   },
 
+  contextMenu: {
+    link: {
+      openInApp: 'Ireki aplikazioko nabigatzailean',
+      openExternal: 'Ireki kanpoko nabigatzailean',
+      copyUrl: 'Kopiatu URLa',
+      copyResolvedUrl: 'Kopiatu ebatzitako URLa'
+    },
+    image: {
+      copyImage: 'Kopiatu irudia',
+      copyImageAddress: 'Kopiatu irudiaren helbidea',
+      saveImageAs: 'Gorde irudia honela…'
+    },
+    edit: {
+      cut: 'Ebaki',
+      paste: 'Itsatsi',
+      selectAll: 'Hautatu dena',
+      addToDictionary: 'Gehitu hiztegian'
+    },
+    page: {
+      copyPageUrl: 'Kopiatu orriaren URLa',
+      inspectElement: 'Ikuskatu elementua'
+    }
+  },
+
   assistant: {
     thread: {
       loadingSession: 'Saioa kargatzen',
       showEarlier: 'Erakutsi lehenagoko mezuak',
       loadingResponse: 'Hermes erantzun bat kargatzen ari da',
+      loadingLocalModel: model => `${model} memorian kargatzen`,
+      processingPrompt: 'Prompt-a prozesatzen',
       resumeWhenBackgroundDone: count =>
         count === 1 ? 'Atzeko lana amaitzean jarraituko du' : `${count} atzeko lan amaitzean jarraituko du`,
       thinking: 'Pentsatzen',
@@ -3090,6 +3414,24 @@ export const eu = defineLocale({
       moreActions: 'Ekintza gehiago',
       branchNewChat: 'Adarkatu txat berri batean',
       dismissError: 'Baztertu errorea',
+      errorLayers: {
+        auth: 'Autentifikazio-errorea',
+        billing: 'Kredituak agortuta',
+        disk: 'Diskoa beteta',
+        endpoint: 'Endpoint pertsonalizatuaren errorea',
+        gateway: 'Gateway errorea',
+        generic: 'Txandak huts egin du',
+        provider: 'Hornitzailearen errorea',
+        runtime: 'Tokiko runtime-aren errorea',
+        streaming: 'Streaming konexioaren errorea'
+      },
+      errorRetry: 'Saiatu berriro',
+      errorSwitchProvider: 'Aldatu hornitzailea',
+      errorOpenLogs: 'Ireki erregistroak',
+      errorOpenLogsFailed: 'Ezin izan da erregistroen karpeta ireki',
+      errorOpenDesktopLogs: 'Ireki Desktop erregistroak',
+      errorCopyDiagnostics: 'Kopiatu errorearen xehetasunak',
+      errorSendDiagnostics: 'Bidali diagnostikoak',
       readAloudFailed: 'Ozen irakurtzeak huts egin du',
       preparingAudio: 'Audioa prestatzen...',
       stopReading: 'Gelditu irakurketa',
@@ -3313,6 +3655,10 @@ export const eu = defineLocale({
     editFailed: 'Editatzeak huts egin du',
     editTurnUnavailable: 'Txanda hau ez dago jada zerbitzariaren historian (konprimitua izan daiteke).',
     resumeFailed: 'Jarraitzeak huts egin du',
+    readOnlyTranscriptTitle: 'Irakurtzeko soilik irekia',
+    readOnlyTranscriptBody:
+      'Konektatutako backend-ek ez du oraindik txat zahar hau bere egiten, beraz irakurketa soilerako transkripzio gisa ireki da. Bere historia osorik dago; bidalketa desgaituta dago backend-ek bere egiten duen arte.',
+    readOnlyTranscriptSendBlocked: 'Txat hau irakurketa soilerako transkripzio gisa irekita dago — bidalketa desgaituta dago.',
     resumeStrandedTitle: 'Ezin izan da saio hau kargatu',
     resumeStrandedBody:
       'Saio honetarako konexioak huts egin du eta berriro saiakera automatikoak amore eman du. Egiaztatu gateway-a martxan dagoela, eta gero saiatu berriro.',
@@ -3331,6 +3677,7 @@ export const eu = defineLocale({
     cwdStagedTitle: 'Lan-direktorioa prestatuta',
     cwdStagedMessage: 'Berrabiarazi mahaigaineko backend-a cwd aldaketak saio aktibo honetan aplikatzeko.',
     modelSwitchFailed: 'Modelo-aldaketak huts egin du',
+    hydrationSyncing: (profile: string) => `${profile} sinkronizatzen\u2026`,
     sessionExported: 'Saioa esportatuta',
     sessionExportFailed: 'Ezin izan da saioa esportatu',
     imageSaved: 'Irudia gordeta',
@@ -3356,6 +3703,53 @@ export const eu = defineLocale({
       systemNote: platform => `↻ ${platform}-ra pasatuta — hemen jarraitu dezakezu edozein unetan.`,
       failed: error => `Handoff-ak huts egin du: ${error}`,
       timedOut: 'Denbora-muga igaro da gateway-aren zain. Martxan al dago `hermes gateway`?'
+    }
+  },
+
+  tips: {
+    close: 'Ez erakutsi aholku hau berriro',
+    items: {
+      'new-session': {
+        title: 'Hasi hutsetik',
+        text: 'Txat berriak bere testuinguru, terminal eta lan-direktorio propioa ditu.'
+      },
+      skills: {
+        title: 'Behin irakatsi',
+        text: 'Skill-ak Hermes-ek lana eskatzen duenean kargatzen dituen argibide-karpetak dira.'
+      },
+      messaging: {
+        title: 'Hermes zure mahaitik kanpo',
+        text: 'Konektatu Telegram, Discord, Slack eta gehiago — agente bera, memoria bera.'
+      },
+      artifacts: {
+        title: 'Hermes-ek egindako guztia',
+        text: 'Saio guztietako irudiak, fitxategiak eta estekak, leku batean indexatuta.'
+      },
+      cron: {
+        title: 'Bere kabuz exekutatzen den lana',
+        text: 'Programatu prompt bat orduro, gauean, edo cron adierazpen batekin.'
+      },
+      'command-palette': {
+        title: 'Kutxa bat denetarako',
+        text: 'Saioak, ezarpenak, skill-ak eta komandoak paletari erantzuten diote.'
+      },
+      profiles: {
+        title: 'Profilak bereiziak dira',
+        text: 'Bakoitza bere Hermes da — bere gakoak, bere memoria, bere saioak.'
+      },
+      'composer-mentions': {
+        title: 'Erantsi eta agindu',
+        text: 'Idatzi @ fitxategi bat elkarrizketara ekartzeko, / komando bat exekutatzeko.'
+      },
+      'local-setup': {
+        title: 'Makina honek modeloak lokalean exekuta ditzake',
+        text: 'Zure hardwareak tokiko modelo bat zerbitzatu dezake. Txatak zure ordenagailuan geratzen dira eta ez dute ezer kostatzen.',
+        action: 'Konfiguratu'
+      },
+      'right-pane': {
+        title: 'Lan-panela',
+        text: 'Fitxategiak, terminala, review-a eta aplikazioko nabigatzailea eskuinaldea partekatzen dute.'
+      }
     }
   },
 
